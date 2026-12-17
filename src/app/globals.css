@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   ALVARADO & RÍOS — Sistema de diseño (Lumen Editorial)
+   Esquema: light · Radio: zero · Sombras: ninguna
+
+   RATIOS WCAG 2.2 AUDITADOS:
+   OK  18.04:1  onSurface sobre bg (titulares y texto principal)
+   OK  11.34:1  onSurfaceVariant sobre bg (cuerpo de texto)
+   OK   6.65:1  outline sobre bg (metadatos, texto legal)
+   OK   1.60:1  outlineVariant sobre bg (SOLO bordes — no texto)
+   OK   8.48:1  onPrimary sobre relleno primary (botón primario)
+   OK   8.13:1  primary sobre bg (borde, línea, SVG — no texto)
+   OK   6.55:1  accent sobre bg (acento TEXTUAL y anillo de foco)
+   OK   6.84:1  onAccent sobre relleno accent (hover / badge)
+   OK   1.04:1  surface vs bg (jerarquía tonal de tarjetas)
+   ========================================================================= */
+
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --surface-alt: #f2efe9;
+  --raised: #e9e5dd;
+  --raised-glass: rgb(255 255 255 / 0.92);
+
+  --on-surface: #14110d;
+  --on-surface-variant: #3b3730;
+  --outline: #5f594f;
+  --outline-variant: #cec8bc;
+
+  --primary: #1b3fbb;
+  --on-primary: #ffffff;
+  --accent: #7a5310;
+  --on-accent: #ffffff;
+
+  --ghost: rgb(20 22 26 / 12%);
+  --ghost-strong: rgb(20 22 26 / 28%);
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-raised: var(--raised);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-ghost: var(--ghost);
+  --color-ghost-strong: var(--ghost-strong);
+
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Radio cero estricto */
+  --radius-*: initial;
+  /* Sin sombras: la profundidad es tonal (superficie sobre base + borde 1px) */
+  --shadow-*: initial;
+  --drop-shadow-*: initial;
+  --inset-shadow-*: initial;
+  --text-shadow-*: initial;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--bg);
+    color: var(--on-surface);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--on-surface);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display), Georgia, "Times New Roman", serif;
+    text-wrap: balance;
+  }
+
+  p, li, dd, blockquote {
+    text-wrap: pretty;
+  }
+
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Utilidades de layout y tipografía de rol */
+.shell {
+  width: min(1280px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.glass {
+  background-color: var(--raised-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.type-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.type-h2 {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.type-h3 {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.type-label {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--outline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f7f7f7;
+    --on-surface: #111111;
+    --on-surface-variant: #333333;
+    --outline: #555555;
+    --outline-variant: #cccccc;
+    --primary: #1b3fbb;
+    --accent: #7a5310;
+    color-scheme: light;
+  }
+}
