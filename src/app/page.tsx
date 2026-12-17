@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
@@ -45,50 +44,78 @@ export default function HomePage() {
     <>
       <Navbar ctaLabel="Solicitar diagnóstico" ctaHref="#contacto" />
       <main>
-        {/* Hero */}
-        <section className="section-pad border-b border-ghost">
-          <div className="shell">
-            <div className="max-w-4xl">
+        {/* Hero Full-Bleed Editorial */}
+        <section className="relative flex min-h-[86svh] flex-col justify-between overflow-hidden border-b border-ghost bg-[#0b0d10]">
+          <Image
+            src="/images/hero-office.jpg"
+            alt="Sala de directorio arquitectónica de Alvarado & Ríos con vista a la cordillera"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#0b0d10]/92 via-[#0b0d10]/75 to-[#0b0d10]/35"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#0b0d10]/85 via-transparent to-[#0b0d10]/35"
+          />
+
+          <div className="shell relative z-10 flex flex-1 flex-col justify-center py-20 sm:py-24">
+            <div className="max-w-3xl">
               <div className="mb-6 flex flex-wrap items-center gap-3">
-                <span className="border border-ghost-strong bg-surface px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">
+                <span className="border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                   Demo B2B · Studio Onyx
                 </span>
-                <p className="type-label">
+                <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/75">
                   {SITE.name} · {SITE.city}
-                </p>
+                </span>
               </div>
-              <h1 className="type-display text-on-surface">
-                Asesoría jurídica corporativa, tributaria y laboral para empresas en crecimiento.
+              <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.6rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
+                Blindaje jurídico y tributario para directorios que no improvisan.
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-surface-variant">
-                Estructuramos sociedades, defendemos tu posición tributaria ante el SII y blindamos tu cumplimiento
-                laboral con honorarios cerrados en UF, SLA garantizado y trato directo con socios.
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
+                Estructuramos sociedades, defendemos tu posición ante el SII y cerramos brechas de Ley Karin y Ley
+                21.719 con honorarios fijos en UF y atención directa de socios.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <ButtonLink href="#blindaje">
-                  Evaluar blindaje de mi empresa <ArrowRight className="h-4 w-4" />
-                </ButtonLink>
+              <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a
-                  href={SITE.whatsappHref("Hola, quiero coordinar un diagnóstico jurídico-tributario.")}
+                  href="#blindaje"
+                  className="inline-flex h-12 items-center justify-center gap-2 bg-white px-6 text-sm font-semibold text-[#0b0d10] transition-opacity hover:opacity-90"
+                >
+                  Evaluar blindaje en 60 seg <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={SITE.whatsappHref("Hola, quiero coordinar un diagnóstico jurídico-tributario confidencial.")}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-11 items-center px-3 text-sm font-medium text-on-surface-variant hover:text-on-surface"
+                  className="inline-flex h-12 items-center justify-center border border-white/30 bg-white/10 px-6 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
                 >
                   Hablar con un socio por WhatsApp →
                 </a>
               </div>
             </div>
+          </div>
 
-            <div className="mt-12 overflow-hidden border border-ghost-strong bg-surface">
-              <div className="relative aspect-[16/9] w-full">
-                <Image
-                  src="/images/hero-office.jpg"
-                  alt="Sala de directorio arquitectónica de Alvarado & Ríos con vista a la cordillera"
-                  fill
-                  priority
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  className="object-cover"
-                />
+          <div className="relative z-10 border-t border-white/15 bg-[#0b0d10]/70 backdrop-blur-md">
+            <div className="shell grid grid-cols-2 gap-6 py-5 lg:grid-cols-4">
+              <div>
+                <p className="font-display text-sm font-semibold text-white">Iguala cerrada en UF</p>
+                <p className="mt-0.5 text-xs text-white/65">Sin facturación impredecible por hora</p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-white">SLA &lt; 24 h hábiles</p>
+                <p className="mt-0.5 text-xs text-white/65">Respuesta directa a gerencia y socios</p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-white">Socio director asignado</p>
+                <p className="mt-0.5 text-xs text-white/65">Sin derivación ciega a abogados juniors</p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-white">SII · Ley Karin · 21.719</p>
+                <p className="mt-0.5 text-xs text-white/65">Auditoría preventiva trimestral</p>
               </div>
             </div>
           </div>
