@@ -7,6 +7,8 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
 import { LegalDiagnosticCalculator } from "@/components/LegalDiagnosticCalculator";
 import { CorporateShieldCheck } from "@/components/CorporateShieldCheck";
+import { ComplianceGuideLeadMagnet } from "@/components/ComplianceGuideLeadMagnet";
+import { PartnersAndPrecedents } from "@/components/PartnersAndPrecedents";
 import { SectorMarquee } from "@/components/SectorMarquee";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { FAQS, PROCESS_STEPS, SERVICES } from "@/data/b2b";
@@ -210,11 +212,26 @@ export default function HomePage() {
               description="Verifica en qué nivel de exposición legal y tributaria opera tu empresa hoy frente al SII, la Dirección del Trabajo y la Ley 21.719."
             />
             <CorporateShieldCheck />
+            <div className="mt-10">
+              <ComplianceGuideLeadMagnet />
+            </div>
+          </div>
+        </section>
+
+        {/* Socios y Precedentes */}
+        <section id="socios" className="section-pad border-y border-ghost">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Dirección de socios"
+              title="Atención directa de socios con trayectoria corporativa"
+              description="Sin rotación de abogados juniors: cada directorio trabaja directamente con los socios responsables del área corporativa, tributaria y laboral."
+            />
+            <PartnersAndPrecedents />
           </div>
         </section>
 
         {/* Diagnóstico Interactivo en UF */}
-        <section id="diagnostico" className="section-pad border-y border-ghost">
+        <section id="diagnostico" className="section-pad bg-surface">
           <div className="shell">
             <SectionHeader
               eyebrow="Simulador de honorarios"
