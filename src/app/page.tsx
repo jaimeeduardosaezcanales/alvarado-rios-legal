@@ -7,6 +7,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
 import { LegalDiagnosticCalculator } from "@/components/LegalDiagnosticCalculator";
 import { CorporateShieldCheck } from "@/components/CorporateShieldCheck";
+import { SectorMarquee } from "@/components/SectorMarquee";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { FAQS, PROCESS_STEPS, SERVICES } from "@/data/b2b";
 import { SITE } from "@/lib/site";
@@ -52,7 +53,7 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="hero-kenburns object-cover object-center"
           />
           <div
             aria-hidden="true"
@@ -118,8 +119,20 @@ export default function HomePage() {
                 <p className="mt-0.5 text-xs text-white/65">Auditoría preventiva trimestral</p>
               </div>
             </div>
+            <div className="flex justify-center pb-3">
+              <a
+                href="#servicios"
+                className="flex flex-col items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.25em] text-white/55 transition-colors hover:text-white"
+              >
+                <span>Scroll</span>
+                <span className="h-5 w-px bg-white/35" />
+              </a>
+            </div>
           </div>
         </section>
+
+        {/* Banner deslizante sutil */}
+        <SectorMarquee />
 
         {/* Servicios */}
         <section id="servicios" className="section-pad bg-surface">
